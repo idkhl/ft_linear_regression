@@ -29,3 +29,34 @@ def load_thetas():
 def estimate_price(theta0, theta1, mileage):
     return theta0 + (theta1 * mileage)
 
+
+def ask_mileage():
+    while True:
+        text = input("Entrez un kilométrage : ")
+        try:
+            mileage = float(text)
+        except ValueError:
+            print("Erreur : entrez un nombre, par exemple 50000")
+            continue
+        if not math.isfinite(mileage) or mileage < 0:
+            print("Erreur : le kilométrage doit être un nombre positif")
+            continue
+        return mileage
+
+
+def main():
+    theta0, theta1 = load_thetas()
+    try:
+        mileage = ask_mileage()
+    except (EOFError, KeyboardInterrupt):
+        print("\nAu revoir")
+        return
+    price = estimate_price(theta0, theta1, mileage)
+    print(f"Prix estimé pour {mileage:g} km : {price:.2f} €")
+    if price < 0:
+        print("Attention : ce kilométrage est trop loin des données, l'estimation n'a pas de sens")
+
+
+if __name__ == "__main__":
+    main()
+
