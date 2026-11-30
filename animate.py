@@ -51,6 +51,8 @@ def record_training(mileages, prices, learning_rate, iterations):
             sys.exit("Erreur : les valeurs explosent, le learning rate est trop grand")
         theta1 = b / sigma
         theta0 = a - b * mu / sigma
+        if not (math.isfinite(theta0) and math.isfinite(theta1)):
+            sys.exit("Erreur : les valeurs explosent après conversion")
         cost = compute_cost(mileages, prices, theta0, theta1)
         history.append((theta0, theta1, cost))
 
