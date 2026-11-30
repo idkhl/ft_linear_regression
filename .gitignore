@@ -219,3 +219,6 @@ __marimo__/
 
 # ft_linear_regression: généré par train.py, jamais commité
 thetas.json
+
+# Local notes & internal docs
+docs/
