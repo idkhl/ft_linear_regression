@@ -217,6 +217,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# ft_linear_regression: généré par train.py et documentation locale (hors rendu)
+# ft_linear_regression: généré par train.py, jamais commité
 thetas.json
-docs/
